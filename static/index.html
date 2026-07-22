@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrition Bob AI — Your Smart Nutrition Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">🥗</div>
+        <div>
+          <h1 class="logo-title">Nutrition Bob AI</h1>
+          <p class="logo-sub">Powered by IBM WatsonX</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="analyze">🔬 Analyze</button>
+        <button class="nav-btn" data-tab="mealplan">📋 Meal Plan</button>
+        <button class="nav-btn" data-tab="wellness">💬 Advisor</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2 class="hero-title">Your AI-Powered <span class="accent">Nutrition Agent</span></h2>
+      <p class="hero-sub">Get instant nutrition insights, personalized meal plans, and expert wellness advice — all driven by IBM WatsonX Granite AI.</p>
+      <div class="hero-chips">
+        <span class="chip">✦ Nutrition Analysis</span>
+        <span class="chip">✦ Meal Planning</span>
+        <span class="chip">✦ Wellness Advice</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-ring">
+        <div class="orbit-item" style="--i:0">🍎</div>
+        <div class="orbit-item" style="--i:1">🥦</div>
+        <div class="orbit-item" style="--i:2">🥑</div>
+        <div class="orbit-item" style="--i:3">🫐</div>
+        <div class="orbit-item" style="--i:4">🥕</div>
+        <div class="orbit-item" style="--i:5">🍇</div>
+      </div>
+      <div class="center-logo">🤖</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STATS ═══════════════ -->
+  <section class="stats-bar">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">AI Functions</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num">IBM</span><span class="stat-label">WatsonX Granite</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Meal Ideas</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">AI Availability</span></div>
+  </section>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="main-content">
+
+    <!-- ── TAB 1: Nutrition Analysis ── -->
+    <section class="tab-panel active" id="tab-analyze">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon analyze-icon">🔬</div>
+          <div>
+            <h3 class="card-title">Nutrition Analyzer</h3>
+            <p class="card-desc">Enter any food item or meal to get a detailed nutritional breakdown powered by IBM WatsonX AI.</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Food Item / Meal Description</label>
+          <div class="input-wrap">
+            <input type="text" id="food-input" class="form-input" placeholder="e.g. Grilled salmon with quinoa and broccoli…" />
+            <span class="input-icon">🍽️</span>
+          </div>
+        </div>
+        <div class="example-chips">
+          <span class="ex-chip" data-target="food-input">Avocado Toast</span>
+          <span class="ex-chip" data-target="food-input">Caesar Salad</span>
+          <span class="ex-chip" data-target="food-input">Chicken Rice Bowl</span>
+          <span class="ex-chip" data-target="food-input">Greek Yogurt</span>
+        </div>
+        <button class="btn btn-analyze" id="btn-analyze" onclick="analyzeNutrition()">
+          <span class="btn-icon">🔬</span> Analyze Nutrition
+        </button>
+        <div class="result-box" id="result-analyze"></div>
+      </div>
+    </section>
+
+    <!-- ── TAB 2: Meal Plan Generator ── -->
+    <section class="tab-panel" id="tab-mealplan">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon meal-icon">📋</div>
+          <div>
+            <h3 class="card-title">Meal Plan Generator</h3>
+            <p class="card-desc">Get a personalized 1-day meal plan tailored to your health goals and dietary preferences.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Health Goal</label>
+            <div class="input-wrap">
+              <input type="text" id="goal-input" class="form-input" placeholder="e.g. Lose weight, build muscle, improve energy…" />
+              <span class="input-icon">🎯</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dietary Preference</label>
+            <div class="input-wrap">
+              <select id="diet-select" class="form-input form-select">
+                <option value="no restrictions">No Restrictions</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="keto">Keto</option>
+                <option value="paleo">Paleo</option>
+                <option value="gluten-free">Gluten-Free</option>
+                <option value="mediterranean">Mediterranean</option>
+                <option value="dairy-free">Dairy-Free</option>
+              </select>
+              <span class="input-icon">🥗</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daily Calorie Target</label>
+            <div class="input-wrap">
+              <input type="number" id="calories-input" class="form-input" placeholder="e.g. 1800" min="1000" max="4000" />
+              <span class="input-icon">🔥</span>
+            </div>
+          </div>
+        </div>
+        <div class="example-chips">
+          <span class="ex-chip" data-target="goal-input">Weight Loss</span>
+          <span class="ex-chip" data-target="goal-input">Muscle Gain</span>
+          <span class="ex-chip" data-target="goal-input">Energy Boost</span>
+          <span class="ex-chip" data-target="goal-input">Heart Health</span>
+        </div>
+        <button class="btn btn-meal" id="btn-mealplan" onclick="generateMealPlan()">
+          <span class="btn-icon">📋</span> Generate Meal Plan
+        </button>
+        <div class="result-box" id="result-mealplan"></div>
+      </div>
+    </section>
+
+    <!-- ── TAB 3: Wellness Advisor ── -->
+    <section class="tab-panel" id="tab-wellness">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon wellness-icon">💬</div>
+          <div>
+            <h3 class="card-title">Wellness Advisor</h3>
+            <p class="card-desc">Ask any nutrition or wellness question and receive evidence-based, personalized guidance from AI.</p>
+          </div>
+        </div>
+        <div class="form-grid form-grid-3">
+          <div class="form-group">
+            <label class="form-label">Age (optional)</label>
+            <div class="input-wrap">
+              <input type="number" id="age-input" class="form-input" placeholder="e.g. 28" min="1" max="120" />
+              <span class="input-icon">👤</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight (optional)</label>
+            <div class="input-wrap">
+              <input type="text" id="weight-input" class="form-input" placeholder="e.g. 70 kg" />
+              <span class="input-icon">⚖️</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Height (optional)</label>
+            <div class="input-wrap">
+              <input type="text" id="height-input" class="form-input" placeholder="e.g. 175 cm" />
+              <span class="input-icon">📏</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Nutrition / Wellness Question</label>
+          <div class="input-wrap">
+            <textarea id="question-input" class="form-input form-textarea" placeholder="e.g. What are the best foods to eat for better sleep? How can I reduce sugar cravings?…"></textarea>
+          </div>
+        </div>
+        <div class="example-chips">
+          <span class="ex-chip" data-target="question-input">Best foods for energy</span>
+          <span class="ex-chip" data-target="question-input">How to reduce sugar cravings</span>
+          <span class="ex-chip" data-target="question-input">Foods for better sleep</span>
+          <span class="ex-chip" data-target="question-input">Boost immunity naturally</span>
+        </div>
+        <button class="btn btn-wellness" id="btn-wellness" onclick="getWellnessAdvice()">
+          <span class="btn-icon">💬</span> Get Wellness Advice
+        </button>
+        <div class="result-box" id="result-wellness"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FEATURES SECTION ═══════════════ -->
+  <section class="features">
+    <h2 class="section-title">Why Nutrition Bob AI?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h4>IBM WatsonX Granite</h4>
+        <p>Powered by IBM's enterprise-grade Granite AI model for accurate, reliable nutrition guidance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>Instant Analysis</h4>
+        <p>Get detailed nutritional breakdowns in seconds. No waiting, no guessing.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h4>Personalized Plans</h4>
+        <p>Tailored meal plans based on your unique goals, preferences and lifestyle.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h4>Evidence-Based</h4>
+        <p>All advice grounded in nutritional science and certified dietitian expertise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">🥗 Nutrition Bob AI</div>
+      <p class="footer-text">Powered by <strong>IBM WatsonX Granite AI</strong> · Built for smarter, healthier living.</p>
+      <p class="footer-copy">© 2025 Nutrition Bob AI. Not a substitute for professional medical advice.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
